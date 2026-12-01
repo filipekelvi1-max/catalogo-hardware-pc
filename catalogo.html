@@ -78,10 +78,80 @@
     </iframe>
     <p><a href="https://youtu.be/bW08y0gJqbY">Assistir no YouTube</a></p>
 </section>
+<section>
+    <h2>Sugira um produto</h2>
+    <p>Qual produto você gostaria de ver no catálogo?</p>
+
+    <form id="form-sugestao">
+        <label for="produto">Nome do produto</label>
+        <input type="text" id="produto" name="produto"
+               placeholder="Ex.: Monitor de 27 polegadas" required>
+
+        <label for="categoria">Categoria</label>
+        <select id="categoria" name="categoria" required>
+            <option value="">Escolha uma categoria</option>
+            <option>PC montado</option>
+            <option>Monitor</option>
+            <option>Gabinete</option>
+        </select>
+
+        <label for="preco">Preço aproximado em reais (opcional)</label>
+        <input type="number" id="preco" name="preco" min="0" step="0.01">
+
+        <label for="email">E-mail para contato (opcional)</label>
+        <input type="email" id="email" name="email"
+               placeholder="nome@exemplo.com">
+
+        <button type="submit">Confirmar sugestão</button>
+        <output id="resultado-sugestao" aria-live="polite"></output>
+    </form>
+</section>
+<section>
+    <h2>Sugira um produto</h2>
+    <p>Qual produto você gostaria de ver no catálogo?</p>
+
+    <form id="form-sugestao">
+        <label for="produto">Nome do produto</label>
+        <input type="text" id="produto" name="produto"
+               placeholder="Ex.: Monitor de 27 polegadas" required>
+
+        <label for="categoria">Categoria</label>
+        <select id="categoria" name="categoria" required>
+            <option value="">Escolha uma categoria</option>
+            <option>PC montado</option>
+            <option>Monitor</option>
+            <option>Gabinete</option>
+        </select>
+
+        <label for="preco">Preço aproximado em reais (opcional)</label>
+        <input type="number" id="preco" name="preco" min="0" step="0.01">
+
+        <label for="email">E-mail para contato (opcional)</label>
+        <input type="email" id="email" name="email"
+               placeholder="nome@exemplo.com">
+
+        <button type="submit">Confirmar sugestão</button>
+        <output id="resultado-sugestao" aria-live="polite"></output>
+    </form>
+</section>
+
     </main>
 
     <footer>
         <p>Projeto acadêmico de Desenvolvimento Front-End.</p>
     </footer>
+    <script>
+    const formulario = document.getElementById("form-sugestao");
+    const resultado = document.getElementById("resultado-sugestao");
+
+    formulario.addEventListener("submit", function (evento) {
+        evento.preventDefault();
+
+        const produto = formulario.elements.produto.value.trim();
+        const categoria = formulario.elements.categoria.value;
+
+        resultado.textContent = `Sua sugestão: ${produto} | Categoria: ${categoria}.`;
+    });
+</script>
 </body>
 </html>
