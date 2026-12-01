@@ -1,0 +1,132 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: #101820;
+    color: #edf5f7;
+    font-family: "Segoe UI", Arial, sans-serif;
+    line-height: 1.6;
+}
+
+header {
+    padding: 40px max(5%, calc((100% - 1000px) / 2));
+    background: linear-gradient(120deg, #102631, #14505a);
+    border-bottom: 3px solid #69e2ce;
+}
+
+h1 {
+    margin: 0;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    line-height: 1.15;
+}
+
+header p {
+    color: #d5e8ec;
+}
+
+/* Flexbox organiza os links do menu. */
+nav {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+nav a {
+    padding: 8px 18px;
+    border: 1px solid #76b4ba;
+    border-radius: 6px;
+    color: white;
+    text-decoration: none;
+}
+
+nav a:hover,
+nav a[aria-current="page"] {
+    background-color: #9af1dd;
+    color: #102631;
+}
+
+main {
+    width: min(90%, 1000px);
+    margin: 36px auto;
+}
+
+section {
+    margin-bottom: 24px;
+    padding: clamp(16px, 3vw, 28px);
+    border: 1px solid #354957;
+    border-radius: 12px;
+    background-color: #192731;
+}
+
+h2 {
+    margin-top: 0;
+    color: #9af1dd;
+}
+
+h3 {
+    margin-bottom: 4px;
+}
+
+/* Grid organiza as três categorias em cards. */
+section ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+    gap: 16px;
+    padding: 0;
+    list-style: none;
+}
+
+section li {
+    padding: 20px;
+    background-color: rgba(154, 241, 221, 0.08);
+    border-top: 3px solid #69e2ce;
+    border-radius: 6px;
+}
+
+section li strong {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 1.15rem;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+caption {
+    margin-bottom: 10px;
+    text-align: left;
+    font-weight: bold;
+}
+
+th,
+td {
+    padding: 10px;
+    border-bottom: 1px solid #415663;
+    text-align: left;
+}
+
+th {
+    background-color: #233e49;
+    color: #b6f5e8;
+}
+
+footer {
+    padding: 16px 5%;
+    border-top: 1px solid #354957;
+    color: #b8cbd1;
+    text-align: center;
+}
+
+@media (max-width: 480px) {
+    th,
+    td {
+        padding: 8px 4px;
+        font-size: 0.875rem;
+    }
+}
